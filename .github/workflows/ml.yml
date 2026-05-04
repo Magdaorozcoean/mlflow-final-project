@@ -1,0 +1,53 @@
+name: "MLOps Pipeline — Algerian Forest Fires FWI"
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ml_pipeline:
+    name: "Install → Train → Test → Upload"
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: "📥 Clonar repositorio"
+        uses: actions/checkout@v4
+
+      - name: "🐍 Configurar Python 3.10"
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: "pip"
+
+      # ── make install ─────────────────────────────────────────
+      - name: "📦 Instalar dependencias (make install)"
+        run: make install
+
+      # ── make train ───────────────────────────────────────────
+      - name: "🤖 Entrenar modelo (make train)"
+        run: make train
+
+      # ── make test ────────────────────────────────────────────
+      - name: "🧪 Ejecutar pruebas (make test)"
+        run: make test
+
+      # ── Subir model.pkl ──────────────────────────────────────
+      - name: "📤 Subir model.pkl como artefacto"
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "modelo-validado-fwi"
+          path: model.pkl
+          retention-days: 30
+
+      # ── Subir mlruns ─────────────────────────────────────────
+      - name: "📊 Subir mlruns como artefacto de trazabilidad"
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "mlruns-algerian-fires"
+          path: mlruns/
+          retention-days: 30

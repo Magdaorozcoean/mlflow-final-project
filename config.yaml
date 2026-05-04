@@ -1,0 +1,21 @@
+# ─────────────────────────────────────────────────────────────
+# Configuración del Pipeline de ML - Algerian Forest Fires
+# Fuente: UCI Machine Learning Repository (CC BY 4.0)
+# DOI: https://doi.org/10.24432/C5KW4N
+# ─────────────────────────────────────────────────────────────
+
+data:
+  url: "data/Algerian_forest_fires.csv"
+  target: "FWI"
+  test_size: 0.2
+  random_state: 42
+
+model:
+  n_estimators: 150
+  max_depth: 4
+  learning_rate: 0.08
+  random_state: 42
+
+mlflow:
+  tracking_uri: "file:///mlruns"
+  experiment_name: "algerian-forest-fires-fwi"
