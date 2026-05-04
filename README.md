@@ -1,11 +1,11 @@
-# 🔥 Predicción del Fire Weather Index — Algerian Forest Fires
+# Predicción del Fire Weather Index — Algerian Forest Fires
 
 **Proyecto Final — MLOps**  
 Maestría en Ciencia de Datos · Universidad EAN
 
 ---
 
-## 📌 Descripción del Proyecto
+##  Descripción del Proyecto
 
 Pipeline de Machine Learning **reproducible y automatizado** mediante CI/CD con GitHub Actions.
 
@@ -16,7 +16,7 @@ El objetivo es **predecir el Fire Weather Index (FWI)** — un índice numérico
 
 ---
 
-## 📊 Dataset
+##  Dataset
 
 | Atributo | Valor |
 |---|---|
@@ -45,7 +45,7 @@ El objetivo es **predecir el Fire Weather Index (FWI)** — un índice numérico
 
 ---
 
-## 🏗️ Estructura del Proyecto
+##  Estructura del Proyecto
 
 ```
 ml-pipeline-algerian/
@@ -64,7 +64,7 @@ ml-pipeline-algerian/
 
 ---
 
-## ⚙️ Instalación y Uso Local
+## Instalación y Uso Local
 
 ### 1. Clonar el repositorio
 ```bash
@@ -98,7 +98,7 @@ Navegar a: **Experiments → algerian-forest-fires-fwi**
 
 ---
 
-## 🤖 Modelo
+##  Modelo
 
 **Algoritmo:** `GradientBoostingRegressor` (scikit-learn)
 
@@ -120,7 +120,7 @@ Navegar a: **Experiments → algerian-forest-fires-fwi**
 
 ---
 
-## 🔬 MLflow Tracking
+##  MLflow Tracking
 
 El experimento queda registrado localmente en `mlruns/`. Se registran:
 
@@ -131,7 +131,7 @@ El experimento queda registrado localmente en `mlruns/`. Se registran:
 
 ---
 
-## 🚀 CI/CD con GitHub Actions
+##  CI/CD con GitHub Actions
 
 El workflow `.github/workflows/ml.yml` se activa automáticamente con cada push a `main`:
 
@@ -145,7 +145,7 @@ El workflow `.github/workflows/ml.yml` se activa automáticamente con cada push 
 
 ---
 
-## 📦 Dependencias
+##  Dependencias
 
 ```
 pandas>=1.5.0
@@ -158,7 +158,7 @@ ucimlrepo>=0.0.3
 
 ---
 
-## 📖 Referencia del Dataset
+## Referencia del Dataset
 
 > Abid, F. (2019). *Algerian Forest Fires Dataset*. UCI Machine Learning Repository.  
 > https://doi.org/10.24432/C5KW4N  
