@@ -117,7 +117,10 @@ def preprocess(df: pd.DataFrame, target: str, test_size: float, random_state: in
 def train_and_evaluate(X_train, X_test, y_train, y_test, X_full, params: dict, config: dict):
     print("\n[INFO] ── Entrenamiento ─────────────────────────────")
 
-    mlflow.set_tracking_uri(config["mlflow"]["tracking_uri"])
+    tracking_uri = config["mlflow"]["tracking_uri"]
+    if not tracking_uri.startswith("file://") and not tracking_uri.startswith("http"):
+        tracking_uri = "file://" + os.path.abspath(tracking_uri)
+    mlflow.set_tracking_uri(tracking_uri)
     mlflow.set_experiment(config["mlflow"]["experiment_name"])
 
     with mlflow.start_run(run_name="algerian-fwi-gbr") as run:

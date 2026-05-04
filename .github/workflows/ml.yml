@@ -13,29 +13,37 @@ jobs:
 
     steps:
 
-      - name: "📥 Clonar repositorio"
+      - name: " Clonar repositorio"
         uses: actions/checkout@v4
 
-      - name: "🐍 Configurar Python 3.10"
+      - name: " Configurar Python 3.10"
         uses: actions/setup-python@v5
         with:
           python-version: "3.10"
           cache: "pip"
 
       # ── make install ─────────────────────────────────────────
-      - name: "📦 Instalar dependencias (make install)"
-        run: make install
+      - name: " Instalar dependencias (make install)"
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest flake8
+
+      # ── lint básico ──────────────────────────────────────────
+      - name: "🔍 Lint del código (flake8)"
+        run: flake8 src/ --max-line-length=100 --ignore=E501,W503
+        continue-on-error: true
 
       # ── make train ───────────────────────────────────────────
-      - name: "🤖 Entrenar modelo (make train)"
-        run: make train
+      - name: " Entrenar modelo (make train)"
+        run: python src/train.py
 
       # ── make test ────────────────────────────────────────────
-      - name: "🧪 Ejecutar pruebas (make test)"
-        run: make test
+      - name: " Ejecutar pruebas (make test)"
+        run: python -m pytest tests/ -v
 
       # ── Subir model.pkl ──────────────────────────────────────
-      - name: "📤 Subir model.pkl como artefacto"
+      - name: " Subir model.pkl como artefacto"
         if: success()
         uses: actions/upload-artifact@v4
         with:
@@ -44,7 +52,7 @@ jobs:
           retention-days: 30
 
       # ── Subir mlruns ─────────────────────────────────────────
-      - name: "📊 Subir mlruns como artefacto de trazabilidad"
+      - name: " Subir mlruns como artefacto de trazabilidad"
         if: success()
         uses: actions/upload-artifact@v4
         with:

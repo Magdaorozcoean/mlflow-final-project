@@ -17,5 +17,6 @@ model:
   random_state: 42
 
 mlflow:
-  tracking_uri: "file:///mlruns"
+  tracking_uri: "mlruns"
   experiment_name: "algerian-forest-fires-fwi"
+
