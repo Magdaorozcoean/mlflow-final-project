@@ -124,10 +124,10 @@ Navegar a: **Experiments → algerian-forest-fires-fwi**
 
 El experimento queda registrado localmente en `mlruns/`. Se registran:
 
-- ✅ Parámetros del modelo (`mlflow.log_param`)
-- ✅ Métricas de evaluación (`mlflow.log_metric`)
-- ✅ Modelo serializado con **firma** e **input example** (`mlflow.sklearn.log_model`)
-- ✅ Modelo registrado como `algerian-fwi-model`
+-  Parámetros del modelo (`mlflow.log_param`)
+-  Métricas de evaluación (`mlflow.log_metric`)
+-  Modelo serializado con **firma** e **input example** (`mlflow.sklearn.log_model`)
+-  Modelo registrado como `algerian-fwi-model`
 
 ---
 
