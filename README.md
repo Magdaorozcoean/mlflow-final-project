@@ -90,7 +90,7 @@ make test
 ```bash
 mlflow ui
 ```
-Abrir en el navegador: **http://localhost:5000**  
+Abrir en el navegador: **http://127.0.0.1:5000/**  
 Navegar a: **Experiments → algerian-forest-fires-fwi**
 
 ---
