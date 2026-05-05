@@ -11,9 +11,6 @@ Pipeline de Machine Learning **reproducible y automatizado** mediante CI/CD con 
 
 El objetivo es **predecir el Fire Weather Index (FWI)** — un índice numérico que mide el peligro de propagación de incendios forestales — a partir de variables meteorológicas registradas en dos regiones de Argelia durante el verano de 2012.
 
-> **¿Por qué este problema es relevante?**  
-> Colombia pierde decenas de miles de hectáreas por incendios forestales cada año, especialmente en la Orinoquia y la Amazonía. Un pipeline automatizado capaz de predecir el FWI a partir de datos meteorológicos locales permite activar alertas tempranas antes de que ocurra el desastre — convirtiendo este proyecto en un caso de uso real de MLOps con impacto en gestión ambiental.
-
 ---
 
 ##  Dataset
